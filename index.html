@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="JMD Solutions & Beyond — Full-stack digital agency offering Web Dev, UI Design, Mobile Apps, Cloud, Analytics, Security, AI/ML and 24/7 Support." />
+  <title>JMD Solutions & Beyond</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════ -->
+<nav class="site-nav" id="siteNav">
+  <div class="nav-logo">
+    JMD Solutions
+    <span>&amp; Beyond</span>
+  </div>
+
+  <ul class="nav-links" id="navMenu">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote →</a></li>
+  </ul>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO — 3D ORBIT ANIMATION
+══════════════════════════════════════════════ -->
+<section class="animation-section" id="animSection">
+
+  <!-- Three.js canvas -->
+  <canvas id="threeCanvas"></canvas>
+
+  <!-- HTML label overlays -->
+  <div class="labels-layer" id="labelsLayer"></div>
+
+  <!-- Center hub -->
+  <div class="hub-overlay" id="hubOverlay">
+    <div class="hub-inner">
+      <div class="hub-logo">JMD Solutions<br>&amp; Beyond</div>
+      <div class="hub-sub">all services</div>
+    </div>
+  </div>
+
+  <!-- Top-left headline -->
+  <div class="stage-title">
+    <p class="eyebrow">what we do</p>
+    <h1 class="stage-heading">Every service<br>your<br>business<br>needs.</h1>
+  </div>
+
+  <!-- Bottom CTA (appears after assembly) -->
+  <div class="stage-cta" id="stageCta">
+    <p class="cta-label">All 8 services. One platform.</p>
+    <a href="#services" class="btn-primary">Explore services →</a>
+  </div>
+
+  <!-- Phase dots -->
+  <div class="phase-indicator" id="phaseIndicator">
+    <span class="phase-dot active" data-phase="0"></span>
+    <span class="phase-dot"        data-phase="1"></span>
+    <span class="phase-dot"        data-phase="2"></span>
+  </div>
+
+  <!-- Replay -->
+  <button class="replay-btn" id="replayBtn" onclick="replayAnimation()">↺ replay</button>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     STATS BAR
+══════════════════════════════════════════════ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-number" data-target="150" data-suffix="+">0+</div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-number" data-target="98" data-suffix="%">0%</div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-number" data-target="8" data-suffix="">0</div>
+      <div class="stat-label">Core Services</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-number" data-target="24" data-suffix="/7">0/7</div>
+      <div class="stat-label">Support Available</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SERVICES GRID
+══════════════════════════════════════════════ -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <div>
+        <div class="section-eyebrow">What We Offer</div>
+        <h2 class="section-heading">Eight pillars of<br>digital excellence.</h2>
+      </div>
+      <a href="#contact" class="btn-outline">Talk to us →</a>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal" style="--card-accent:#6366f1;">
+        <div class="scard-icon">🖥️</div>
+        <h3 class="scard-title">Web Development</h3>
+        <p class="scard-desc">Fast, accessible, beautifully crafted websites and web apps — built to convert and scale.</p>
+        <div class="scard-glow" style="--card-accent:#6366f1;background:#6366f1;"></div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1" style="--card-accent:#ec4899;">
+        <div class="scard-icon">🎨</div>
+        <h3 class="scard-title">UI / UX Design</h3>
+        <p class="scard-desc">Intuitive interfaces that users love. From wireframes to polished pixel-perfect designs.</p>
+        <div class="scard-glow" style="background:#ec4899;"></div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2" style="--card-accent:#10b981;">
+        <div class="scard-icon">📱</div>
+        <h3 class="scard-title">Mobile Apps</h3>
+        <p class="scard-desc">Native and cross-platform iOS & Android apps your customers will want to keep opening.</p>
+        <div class="scard-glow" style="background:#10b981;"></div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3" style="--card-accent:#3b82f6;">
+        <div class="scard-icon">☁️</div>
+        <h3 class="scard-title">Cloud Solutions</h3>
+        <p class="scard-desc">AWS, GCP & Azure infrastructure designed for reliability, security and global scale.</p>
+        <div class="scard-glow" style="background:#3b82f6;"></div>
+      </div>
+
+      <div class="service-card reveal" style="--card-accent:#f59e0b;">
+        <div class="scard-icon">📊</div>
+        <h3 class="scard-title">Analytics & BI</h3>
+        <p class="scard-desc">Turn raw data into decisions. Dashboards, pipelines and insights that move your business.</p>
+        <div class="scard-glow" style="background:#f59e0b;"></div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1" style="--card-accent:#ef4444;">
+        <div class="scard-icon">🛡️</div>
+        <h3 class="scard-title">Cybersecurity</h3>
+        <p class="scard-desc">Audits, pen testing and hardened architectures to keep your systems and data protected.</p>
+        <div class="scard-glow" style="background:#ef4444;"></div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2" style="--card-accent:#8b5cf6;">
+        <div class="scard-icon">🤖</div>
+        <h3 class="scard-title">AI & Machine Learning</h3>
+        <p class="scard-desc">Custom models, LLM integrations and intelligent automation to give your product an edge.</p>
+        <div class="scard-glow" style="background:#8b5cf6;"></div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3" style="--card-accent:#14b8a6;">
+        <div class="scard-icon">💬</div>
+        <h3 class="scard-title">24/7 Support</h3>
+        <p class="scard-desc">Dedicated support engineers always on call — because downtime doesn't keep office hours.</p>
+        <div class="scard-glow" style="background:#14b8a6;"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     HOW WE WORK
+══════════════════════════════════════════════ -->
+<section class="process-section" id="process">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Our Process</div>
+      <h2 class="section-heading">From idea to launch<br>in four steps.</h2>
+    </div>
+
+    <div class="process-grid">
+
+      <div class="process-step reveal">
+        <div class="step-number">1</div>
+        <div class="step-icon">🔍</div>
+        <h3 class="step-title">Discover</h3>
+        <p class="step-desc">We dive deep into your goals, users and constraints. No cookie-cutter brief — we listen first.</p>
+      </div>
+
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-number">2</div>
+        <div class="step-icon">✏️</div>
+        <h3 class="step-title">Design</h3>
+        <p class="step-desc">Wireframes, prototypes, and visual systems crafted for clarity and conversion before a line of code.</p>
+      </div>
+
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-number">3</div>
+        <div class="step-icon">⚡</div>
+        <h3 class="step-title">Build</h3>
+        <p class="step-desc">Agile sprints, daily updates, and rigorous QA. You see progress every step of the way.</p>
+      </div>
+
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-number">4</div>
+        <div class="step-icon">🚀</div>
+        <h3 class="step-title">Launch & Scale</h3>
+        <p class="step-desc">Smooth deployment, monitoring and ongoing optimisation. We grow with you after go-live.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════ -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <div class="section-eyebrow">Client Stories</div>
+      <h2 class="section-heading">Trusted by businesses<br>that mean business.</h2>
+    </div>
+  </div>
+
+  <div class="testimonials-track">
+
+    <!-- Set 1 -->
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"JMD delivered our e-commerce platform in six weeks — on budget and beyond our expectations. The design is stunning and conversions are up 40%."</p>
+      <div class="t-author">
+        <div class="t-avatar">👨‍💼</div>
+        <div><div class="t-name">Arjun Mehta</div><div class="t-role">CEO, ShopNova India</div></div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Their AI integration team completely transformed our customer service workflow. We've cut support tickets by 60% in just three months."</p>
+      <div class="t-author">
+        <div class="t-avatar">👩‍💻</div>
+        <div><div class="t-name">Priya Nair</div><div class="t-role">CTO, FinEdge Solutions</div></div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"The mobile app they built for us has a 4.8-star rating on both stores. The UX is incredibly intuitive — our users can't stop praising it."</p>
+      <div class="t-author">
+        <div class="t-avatar">🧑‍🚀</div>
+        <div><div class="t-name">Rohan Desai</div><div class="t-role">Product Head, ZipDelivery</div></div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Cloud migration was seamless. Zero downtime, 50% cost reduction and our infrastructure is now genuinely future-proof. Couldn't ask for more."</p>
+      <div class="t-author">
+        <div class="t-avatar">👨‍🔬</div>
+        <div><div class="t-name">Vikram Pillai</div><div class="t-role">COO, MedTrack Systems</div></div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Their analytics dashboard gave us visibility we never had before. We made our best strategic decisions this quarter — all data-driven."</p>
+      <div class="t-author">
+        <div class="t-avatar">👩‍📊</div>
+        <div><div class="t-name">Shreya Kapoor</div><div class="t-role">VP Analytics, GrowthBase</div></div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"24/7 support isn't just a tagline for JMD — they genuinely respond within minutes. Our SLAs have never looked so healthy."</p>
+      <div class="t-author">
+        <div class="t-avatar">🧑‍💼</div>
+        <div><div class="t-name">Aditya Rao</div><div class="t-role">IT Director, LogiFlow Corp</div></div>
+      </div>
+    </div>
+
+    <!-- Duplicate for seamless loop -->
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"JMD delivered our e-commerce platform in six weeks — on budget and beyond our expectations. The design is stunning and conversions are up 40%."</p>
+      <div class="t-author">
+        <div class="t-avatar">👨‍💼</div>
+        <div><div class="t-name">Arjun Mehta</div><div class="t-role">CEO, ShopNova India</div></div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Their AI integration team completely transformed our customer service workflow. We've cut support tickets by 60% in just three months."</p>
+      <div class="t-author">
+        <div class="t-avatar">👩‍💻</div>
+        <div><div class="t-name">Priya Nair</div><div class="t-role">CTO, FinEdge Solutions</div></div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"The mobile app they built for us has a 4.8-star rating on both stores. The UX is incredibly intuitive — our users can't stop praising it."</p>
+      <div class="t-author">
+        <div class="t-avatar">🧑‍🚀</div>
+        <div><div class="t-name">Rohan Desai</div><div class="t-role">Product Head, ZipDelivery</div></div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Cloud migration was seamless. Zero downtime, 50% cost reduction and our infrastructure is now genuinely future-proof. Couldn't ask for more."</p>
+      <div class="t-author">
+        <div class="t-avatar">👨‍🔬</div>
+        <div><div class="t-name">Vikram Pillai</div><div class="t-role">COO, MedTrack Systems</div></div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Their analytics dashboard gave us visibility we never had before. We made our best strategic decisions this quarter — all data-driven."</p>
+      <div class="t-author">
+        <div class="t-avatar">👩‍📊</div>
+        <div><div class="t-name">Shreya Kapoor</div><div class="t-role">VP Analytics, GrowthBase</div></div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"24/7 support isn't just a tagline for JMD — they genuinely respond within minutes. Our SLAs have never looked so healthy."</p>
+      <div class="t-author">
+        <div class="t-avatar">🧑‍💼</div>
+        <div><div class="t-name">Aditya Rao</div><div class="t-role">IT Director, LogiFlow Corp</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     TECH STACK
+══════════════════════════════════════════════ -->
+<section class="tech-section">
+  <div class="container">
+    <div class="tech-header reveal">
+      <div class="section-eyebrow">Tech Stack</div>
+      <h2 class="section-heading">Tools we master.</h2>
+      <p class="section-sub">We pick the right technology for each problem — not the trendy one.</p>
+    </div>
+
+    <div class="tech-grid reveal">
+      <div class="tech-pill"><span>⚛️</span> React</div>
+      <div class="tech-pill"><span>▲</span> Next.js</div>
+      <div class="tech-pill"><span>🟢</span> Node.js</div>
+      <div class="tech-pill"><span>🐍</span> Python</div>
+      <div class="tech-pill"><span>☁️</span> AWS</div>
+      <div class="tech-pill"><span>🔥</span> Firebase</div>
+      <div class="tech-pill"><span>🐘</span> PostgreSQL</div>
+      <div class="tech-pill"><span>🍃</span> MongoDB</div>
+      <div class="tech-pill"><span>📱</span> React Native</div>
+      <div class="tech-pill"><span>🍎</span> Swift</div>
+      <div class="tech-pill"><span>🤖</span> TensorFlow</div>
+      <div class="tech-pill"><span>🧠</span> OpenAI API</div>
+      <div class="tech-pill"><span>🐳</span> Docker</div>
+      <div class="tech-pill"><span>⚙️</span> Kubernetes</div>
+      <div class="tech-pill"><span>📊</span> Tableau</div>
+      <div class="tech-pill"><span>🔐</span> Vault</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     PRICING
+══════════════════════════════════════════════ -->
+<!-- <section class="pricing-section" id="pricing">
+  <div class="container">
+    <div class="pricing-header reveal">
+      <div class="section-eyebrow">Pricing</div>
+      <h2 class="section-heading">Simple, honest pricing.</h2>
+      <p class="section-sub">No hidden fees. No surprises. Scale up or down any time.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <div class="pricing-card reveal">
+        <div class="plan-name">Starter</div>
+        <div class="plan-desc">Perfect for startups and small businesses taking their first digital step.</div>
+        <div class="plan-price">
+          <span class="price-currency">₹</span>
+          <span class="price-amount">49K</span>
+          <span class="price-period">/project</span>
+        </div>
+        <ul class="plan-features">
+          <li>Custom website (up to 8 pages)</li>
+          <li>Responsive design</li>
+          <li>Basic SEO setup</li>
+          <li>Contact form integration</li>
+          <li>2 rounds of revisions</li>
+          <li>30-day post-launch support</li>
+          <li class="no">Mobile app</li>
+          <li class="no">Analytics dashboard</li>
+        </ul>
+        <button class="plan-btn plan-btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+      </div>
+
+      <div class="pricing-card featured reveal reveal-delay-1">
+        <div class="featured-badge">Most Popular</div>
+        <div class="plan-name">Growth</div>
+        <div class="plan-desc">Full-stack digital presence for scaling businesses ready to dominate.</div>
+        <div class="plan-price">
+          <span class="price-currency">₹</span>
+          <span class="price-amount">1.8L</span>
+          <span class="price-period">/project</span>
+        </div>
+        <ul class="plan-features">
+          <li>Everything in Starter</li>
+          <li>Web app or mobile app</li>
+          <li>Custom analytics dashboard</li>
+          <li>Cloud setup & deployment</li>
+          <li>5 rounds of revisions</li>
+          <li>90-day post-launch support</li>
+          <li>Priority response (4h SLA)</li>
+          <li>Performance optimisation</li>
+        </ul>
+        <button class="plan-btn plan-btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+      </div>
+
+      <div class="pricing-card reveal reveal-delay-2">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-desc">Bespoke solutions for complex needs. We scale to match your ambition.</div>
+        <div class="plan-price">
+          <span class="price-currency"></span>
+          <span class="price-amount" style="font-size:36px;margin-top:8px;">Custom</span>
+        </div>
+        <ul class="plan-features">
+          <li>Everything in Growth</li>
+          <li>AI & ML integrations</li>
+          <li>Cybersecurity audit</li>
+          <li>Dedicated project team</li>
+          <li>Unlimited revisions</li>
+          <li>1-year support contract</li>
+          <li>1h SLA guaranteed</li>
+          <li>Executive reporting</li>
+        </ul>
+        <button class="plan-btn plan-btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
+      </div>
+
+    </div>
+  </div>
+</section> -->
+
+
+<!-- ═══════════════════════════════════════════
+     CTA BAND
+══════════════════════════════════════════════ -->
+<div class="cta-band">
+  <div class="reveal">
+    <div class="section-eyebrow">Ready?</div>
+    <h2 class="section-heading">Let's build something<br>remarkable together.</h2>
+    <p class="section-sub">From a single landing page to an enterprise platform — we're ready when you are.</p>
+    <div class="cta-btns" style="margin-top:40px;">
+      <a href="#contact" class="btn-primary">Start a Project →</a>
+      <a href="tel:+910000000000" class="btn-outline">📞 Schedule a Call</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════════ -->
+<section class="contact-section" id="contact">
+  <div class="contact-wrap">
+
+    <div class="contact-info reveal">
+      <div class="section-eyebrow">Get In Touch</div>
+      <h2 class="section-heading">Let's talk<br>about your idea.</h2>
+      <p class="section-sub">Tell us about your project and we'll get back to you within 24 hours with a tailored proposal.</p>
+
+      <div class="contact-details" style="margin-top:40px;">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-text">
+            <span>Email</span>
+            <a href="mailto:hello@jmdsolutions.in">hello@jmdsolutions.in</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-text">
+            <span>Phone</span>
+            <a href="tel:+910000000000">+91 00000 00000</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">
+            <span>Location</span>
+            <p>Pune, Maharashtra, India</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div class="contact-text">
+            <span>Hours</span>
+            <p>Mon – Sat, 9 AM – 7 PM IST</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal reveal-delay-2">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="Arjun" />
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" placeholder="Mehta" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="arjun@company.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="service">Service Interested In</label>
+        <select id="service">
+          <option value="">Select a service…</option>
+          <option>Web Development</option>
+          <option>UI / UX Design</option>
+          <option>Mobile App</option>
+          <option>Cloud Solutions</option>
+          <option>Analytics & BI</option>
+          <option>Cybersecurity</option>
+          <option>AI & Machine Learning</option>
+          <option>24/7 Support</option>
+          <option>Multiple / Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="budget">Approximate Budget</label>
+        <select id="budget">
+          <option value="">Select budget range…</option>
+          <option>Under ₹50,000</option>
+          <option>₹50,000 – ₹1,00,000</option>
+          <option>₹1,00,000 – ₹5,00,000</option>
+          <option>₹5,00,000 – ₹15,00,000</option>
+          <option>₹15,00,000+</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Tell us about your project</label>
+        <textarea id="message" placeholder="We want to build a mobile app that…"></textarea>
+      </div>
+
+      <div class="form-submit">
+        <button class="btn-primary" onclick="handleSubmit(event)">Send Message →</button>
+      </div>
+
+      <div id="formSuccess" style="display:none;padding:16px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:10px;color:#6ee7b7;font-size:14px;margin-top:8px;">
+        ✓ Message sent! We'll get back to you within 24 hours.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-grid">
+
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:16px;">
+        JMD Solutions
+        <span>&amp; Beyond</span>
+      </div>
+      <p class="footer-desc">Your end-to-end digital partner. From idea to enterprise — we build, design and scale digital products that matter.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Web Development</a></li>
+        <li><a href="#services">UI / UX Design</a></li>
+        <li><a href="#services">Mobile Apps</a></li>
+        <li><a href="#services">Cloud Solutions</a></li>
+        <li><a href="#services">AI & ML</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@jmdsolutions.in">hello@jmdsolutions.in</a></li>
+        <li><a href="tel:+910000000000">+91 00000 00000</a></li>
+        <li><a href="#">Pune, Maharashtra</a></li>
+        <li><a href="#">Mon–Sat, 9AM–7PM IST</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 JMD Solutions & Beyond. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#" title="LinkedIn">💼</a>
+      <a href="#" title="Twitter / X">🐦</a>
+      <a href="#" title="Instagram">📸</a>
+      <a href="#" title="GitHub">🐙</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<script src="js/services.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/animation.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+  /* Contact form handler */
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    setTimeout(() => {
+      document.getElementById('formSuccess').style.display = 'block';
+      btn.textContent = 'Send Message →';
+      btn.disabled = false;
+      ['fname','lname','email','service','budget','message'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+    }, 1200);
+  }
+</script>
+
+</body>
+</html>
